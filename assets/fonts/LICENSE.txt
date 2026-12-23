@@ -1,0 +1,8 @@
+Barlow Condensed, Inter and IBM Plex Mono are licensed under the
+SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+The files are the unmodified Latin subsets served by Google Fonts. Each font's
+copyright notice is in the font file itself.
+Project pages: https://fonts.google.com/specimen/Barlow+Condensed
+https://fonts.google.com/specimen/Inter
+https://fonts.google.com/specimen/IBM+Plex+Mono
