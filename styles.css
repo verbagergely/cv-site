@@ -166,14 +166,15 @@ a:hover{color:var(--accent-hi)}
 :root[data-theme="light"] .themeswitch .i-sun{display:none}
 :root[data-theme="light"] .themeswitch .i-moon{display:block}
 
-@media (max-width:520px){
-  .nav .cta{padding:8px 12px}
-}
+
 @media (max-width:960px){
-  .nav .inner{padding:12px var(--gutter);gap:12px}
-  .navgroup{display:none}
-  .nav .mark{margin-right:auto}
+  .nav{top:-62px}
+  .nav .inner{flex-wrap:wrap;padding:10px var(--gutter) 0;gap:6px 10px}
+  .nav .mark{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden}
+  .navgroup{order:1;flex:1 0 100%;margin-inline:-12px;max-width:none}
+  .navgroup a{padding:12px;font-size:14px}
 }
+@media (max-width:400px){.nav .cta{padding:9px 12px}.nav .cta::after{display:none}}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -220,7 +221,8 @@ h1{
 @media (max-width:880px){
   .hero{padding-block:40px 40px}
   .hero .grid{grid-template-columns:minmax(0,1fr);gap:32px}
-  .portrait{order:-1;max-width:260px;justify-self:start}
+  .portrait{order:-1;max-width:104px;justify-self:start}
+  .portrait img{aspect-ratio:1;object-fit:cover;object-position:50% 10%}
 }
 
 /* ---------- stats: one grid, shared borders ---------- */
@@ -445,19 +447,47 @@ footer .name{margin-right:auto;font-family:var(--display);font-weight:800;font-s
 footer .mono{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- print ---------- */
+
+.did{margin:0 0 16px;padding-left:18px;display:grid;gap:7px;font-size:15.5px}
+.did li::marker{color:var(--accent)}
+.tl-org{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.tl-org b{color:var(--ink);font-weight:600}
+.nb{white-space:nowrap}
+.btn.out::after{content:"\2197"}
+.chip{font-size:12px}.label{font-size:12px}
+.themeswitch{width:44px;height:44px}
+.case[id]{scroll-margin-top:90px}
+@media (max-width:880px){.hero{padding-block:24px 40px}.hero .grid{gap:20px}}
+@media (max-width:960px){section{scroll-margin-top:46px}.case[id]{scroll-margin-top:62px}}
+/* on phones the menu row already links to the work section */
+@media (max-width:520px){.btn.to-work{display:none}}
+@media (max-width:600px){
+  .stack-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .stack-tabs::-webkit-scrollbar{display:none}
+  .stack-tab{flex:none;padding:15px 14px;font-size:12px}
+  .stack-tab[aria-selected="true"]::after{bottom:0}
+}
+@media (max-width:400px){h1{font-size:12.2vw}h2{font-size:9.6vw}}
+@media (max-width:350px){.nav .cta{display:none}.outcome b{font-size:32px}.outcome{padding:18px}}
 @media print{
-  body{background:#fff;color:#111}
-  body::before{display:none}
-  .nav,.actions,.skip,.themeswitch,.stack-tabs{display:none}
-  .stat,.stats,.case,.cluster,.clusters,.contact-card,.outcome,.tl-card,.stack,.biglink{
-    background:#fff!important;border-color:#ccc!important;box-shadow:none!important;
-  }
-  .stack-panel[hidden]{display:block!important}
-  h1,h2,h3,strong,.stat b,.outcome b,.role,.accent,.outcome.lead span{color:#111!important}
-  .eyebrow,.chip,.case .org,.tl-when{color:#555!important;border-color:#ccc!important}
-  .tl::before,.tl-item .node{display:none}
-  .tl-item{grid-template-columns:minmax(0,1fr)}
-  .tl-item:nth-child(odd) .tl-card,.tl-item:nth-child(even) .tl-card{grid-column:1;margin:0}
-  .tl-card .tl-when{position:static!important}
-  section{padding-block:16px;break-inside:avoid}
+  :root,:root[data-theme="light"]{--base:#fff;--glow:transparent;--ink:#111;--ink-2:#222;--muted:#555;--faint:#555;--surface:#fff;--surface-2:#fff;--edge:#ccc;--edge-hi:#ccc;--accent:#0E7490;--on-accent:#111;--spine:transparent}
+  @page{margin:14mm}
+  html{font-size:12px}
+  body{font-size:12px}
+  body::before,.actions,.skip,.themeswitch,.stack-tabs,.nav .cta,.navgroup,.chips,.tool-logo,.tl::before,.tl-item .node,.biglink i{display:none!important}
+  .nav{position:static}.nav .inner{padding:0 0 8px}.wrap,footer .inner{padding:0;max-width:none}
+  .hero{padding:0 0 12px}.hero .grid{grid-template-columns:1fr 110px!important;gap:20px}.portrait{order:0!important;max-width:110px}
+  h1{font-size:40px}h2{font-size:26px}h2 br{display:none}h1{margin-bottom:-6px}.hero .copy{gap:12px!important}
+  section{padding-block:14px}.sec-head{margin-bottom:12px;display:block}.sec-head>*{margin-bottom:4px}
+  .sec-head p:not(.eyebrow),.case p,.did,.tl-card p,.cluster p,.award p,.bio,.facts dd,.contact-card>div>p{font-size:12px;line-height:1.45}
+  .stats{margin-top:12px;grid-template-columns:repeat(3,1fr)}.stat{padding:10px 12px}.stat b,.outcome b{font-size:24px;margin-bottom:4px}
+  .case,.tl-card{padding:12px 14px;box-shadow:none}.case h3{font-size:16px;margin-bottom:6px}.case .org{margin-bottom:6px;font-size:10.5px}.label{font-size:10px;margin-bottom:2px}.did{gap:3px;margin:0}.case p{margin-bottom:8px}.outcome .note{font-size:11px;margin-top:6px;padding-top:6px}.case .body{grid-template-columns:1fr 190px!important;gap:18px}
+  .outcome{padding:10px 12px}.outcome.lead{background:#fff}.outcome span{font-size:11.5px}
+  .work{gap:10px}.tl-item{display:block;margin-bottom:8px}.tl-card{margin:0!important}.tl-head{margin-bottom:4px}.tl-logo{width:28px;height:28px;padding:4px}.tl-card h3{font-size:14px}.tl-card .tl-when{position:static!important;margin-bottom:4px}
+  .cluster{padding:10px 12px}.cluster h3{font-size:14px;margin-bottom:4px}.cluster::before{display:none}.clusters{grid-template-columns:1fr 1fr!important}
+  .stack{border:0;padding:0}.stack-panel[hidden]{display:block!important}.stack-panel{padding:0!important;margin:0 0 6px!important}.stack.tabbed .stack-title{position:static;width:auto;height:auto;clip:auto;font-size:12px;margin:0}
+  .tools{display:block}.tools li{display:inline}.tools li:not(:last-child)::after{content:", "}.tool-name{font:inherit}
+  .award{padding:8px 0;grid-template-columns:110px 1fr 1.6fr!important}.award h3{font-size:13px}
+  .contact-card{grid-template-columns:1fr 1fr!important;gap:20px}.biglink{padding:6px 10px}.biglink b{font-size:13px}.facts{margin-top:8px}.facts div{padding:4px 0}
+  #panel-most{display:none!important}footer{display:none}.case,.tl-card,.cluster,.award,.stats,.sec-head{break-inside:avoid}h2,h3,.sec-head{break-after:avoid}
 }
