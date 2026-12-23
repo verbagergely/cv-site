@@ -290,7 +290,7 @@ strong{color:var(--ink);font-weight:600}
 /* the one solid block on the page: the strongest result */
 .outcome.lead{background:var(--accent);border-color:var(--accent)}
 .outcome.lead b,.outcome.lead span{color:var(--on-accent)}
-.outcome.lead .note{color:var(--on-accent);opacity:.8;border-top-color:rgba(0,0,0,.15)}
+.outcome.lead .note{color:var(--on-accent);opacity:.9;border-top-color:rgba(0,0,0,.15)}
 :root[data-theme="light"] .outcome.lead .note{border-top-color:rgba(255,255,255,.3)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .chip{
