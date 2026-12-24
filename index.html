@@ -56,6 +56,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
 <nav class="nav" aria-label="Sections">
   <div class="inner">
     <a class="mark" href="#main"><b>Verba Gergely</b></a>
+    <div class="swipe nav-swipe">
     <div class="navgroup">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
@@ -63,6 +64,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
       <a href="#stack">Tech stack</a>
       <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
+    </div>
     </div>
     <button class="themeswitch" type="button" id="themeswitch" aria-label="Switch to light mode">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
@@ -364,6 +366,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
     </div>
 
     <div class="stack" id="stackbox">
+      <div class="swipe tab-swipe">
       <div class="stack-tabs" hidden>
         <button type="button" class="stack-tab" id="tab-most" data-panel="panel-most">Most used</button>
         <button type="button" class="stack-tab" id="tab-crm" data-panel="panel-crm">CRM &amp; automation</button>
@@ -372,6 +375,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
         <button type="button" class="stack-tab" id="tab-web" data-panel="panel-web">Web &amp; e-commerce</button>
         <button type="button" class="stack-tab" id="tab-pm" data-panel="panel-pm">Project management</button>
         <button type="button" class="stack-tab" id="tab-design" data-panel="panel-design">Design</button>
+      </div>
       </div>
       <div class="stack-panel" id="panel-most">
         <h3 class="stack-title">Most used</h3>
@@ -553,7 +557,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
     links.forEach(function(a, i){
       if (i === at) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
     });
-    group.scrollLeft = at < 0 ? 0 : links[at].offsetLeft - group.offsetLeft - 24;
+    group.scrollLeft = at < 0 ? 0 : links[at].offsetLeft - group.offsetLeft - 48;
   }
   spy();
   window.addEventListener('scroll', spy, { passive: true });
@@ -598,6 +602,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
       panels[j].hidden = !on;
     });
     if (focus) tabs[i].focus();
+    list.scrollLeft = tabs[i].offsetLeft - list.offsetLeft - 48;
   }
   tabs.forEach(function(t, i){
     t.setAttribute('role','tab');
@@ -616,6 +621,40 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
     });
   });
   select(0, false);
+})();
+
+// Swipe cue: when the menu or the tool tabs are wider than the screen, the edge
+// with more to see fades out and shows an arrow. Tapping the arrow scrolls the
+// row. The arrows are hidden from screen readers and the keyboard, which reach
+// every item without them.
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].slice.call(document.querySelectorAll('.swipe')).forEach(function(box){
+    var row = box.firstElementChild;
+    function arrow(side, dir){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'swipe-arrow ' + side;
+      b.tabIndex = -1;
+      b.setAttribute('aria-hidden','true');
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (dir > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg>';
+      b.addEventListener('click', function(){
+        row.scrollBy({ left: dir * row.clientWidth * .6, behavior: calm.matches ? 'auto' : 'smooth' });
+      });
+      box.appendChild(b);
+    }
+    arrow('prev', -1);
+    arrow('next', 1);
+    function cue(){
+      var room = row.scrollWidth - row.clientWidth;
+      box.classList.toggle('more-prev', room > 4 && row.scrollLeft > 4);
+      box.classList.toggle('more-next', room > 4 && row.scrollLeft < room - 4);
+    }
+    cue();
+    row.addEventListener('scroll', cue, { passive: true });
+    window.addEventListener('resize', cue);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cue);
+  });
 })();
 
 // Nav gains its glass background once the page scrolls under it.
