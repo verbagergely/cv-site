@@ -233,18 +233,19 @@ h1{
 
 /* ---------- stats: one grid, shared borders ---------- */
 .stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:56px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:56px;
   background:var(--edge);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
 }
-.stat{padding:26px 28px 24px;background:var(--surface)}
+.stat{padding:26px 24px 24px;background:var(--surface)}
 .stat b{
   display:block;font-family:var(--display);font-weight:800;
-  font-size:clamp(36px,4.6vw,52px);line-height:1;letter-spacing:0;
+  font-size:clamp(34px,3.4vw,42px);line-height:1;letter-spacing:0;white-space:nowrap;
   font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:12px;
 }
 .stat:first-child b{color:var(--accent)}
 .stat span{display:block;font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:.02em}
-@media (max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:clamp(30px,6vw,44px)}}
+@media (max-width:520px){.stats{grid-template-columns:minmax(0,1fr);margin-top:44px}.stat{padding:20px 24px 18px}.stat b{font-size:36px;margin-bottom:8px}}
 
 /* ---------- section headers ---------- */
 section{padding-block:88px;scroll-margin-top:72px;border-top:1px solid var(--edge)}
@@ -512,7 +513,7 @@ footer .mono{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;colo
   h1{font-size:40px}h2{font-size:26px}h2 br{display:none}h1{margin-bottom:-6px}.hero .copy{gap:12px!important}
   section{padding-block:14px}.sec-head{margin-bottom:12px;display:block}.sec-head>*{margin-bottom:4px}
   .sec-head p:not(.eyebrow),.case p,.did,.tl-card p,.cluster p,.award p,.bio,.facts dd,.contact-card>div>p{font-size:12px;line-height:1.45}
-  .stats{margin-top:12px;grid-template-columns:repeat(3,1fr)}.stat{padding:10px 12px}.stat b,.outcome b{font-size:24px;margin-bottom:4px}
+  .stats{margin-top:12px;grid-template-columns:repeat(4,1fr)}.stat{padding:10px 12px}.stat b,.outcome b{font-size:24px;margin-bottom:4px}
   .case,.tl-card{padding:12px 14px;box-shadow:none}.case h3{font-size:16px;margin-bottom:6px}.case .org{margin-bottom:6px;font-size:10.5px}.label{font-size:10px;margin-bottom:2px}.did{gap:3px;margin:0}.case p{margin-bottom:8px}.outcome .note{font-size:11px;margin-top:6px;padding-top:6px}.case .body{grid-template-columns:1fr 190px!important;gap:18px}
   .outcome{padding:10px 12px}.outcome.lead{background:#fff}.outcome span{font-size:11.5px}
   .work{gap:10px}.tl-item{display:block;margin-bottom:8px}.tl-card{margin:0!important}.tl-head{margin-bottom:4px}.tl-logo{width:28px;height:28px;padding:4px}.tl-card h3{font-size:14px}.tl-card .tl-when{position:static!important;margin-bottom:4px}
