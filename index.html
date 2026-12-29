@@ -81,6 +81,7 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
 
 <!-- ============================ HERO ============================ -->
 <header class="hero">
+  <canvas class="strands" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="grid">
       <div class="copy">
@@ -94,24 +95,21 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
         </div>
       </div>
       <figure class="portrait">
-        <picture>
-          <source srcset="assets/portrait.webp" type="image/webp">
-          <img src="assets/portrait.jpg" width="600" height="800" alt="Verba Gergely" fetchpriority="high">
-        </picture>
+        <img src="assets/portrait-cutout.webp" width="600" height="800" alt="Verba Gergely" fetchpriority="high">
       </figure>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <b>25 → 100</b>
+        <b><i class="from">25</i> <i class="to">→</i> 100</b>
         <span>Inbound leads per month within three months</span>
       </div>
       <div class="stat">
-        <b>0.1% → 70%</b>
+        <b><i class="from">0.1%</i> <i class="to">→</i> 70%</b>
         <span>Share of Voice in the Czech market within 12 months</span>
       </div>
       <div class="stat">
-        <b>40% → &lt;10%</b>
+        <b><i class="from">40%</i> <i class="to">→</i> &lt;10%</b>
         <span>Unqualified leads within two months</span>
       </div>
       <div class="stat">
@@ -131,9 +129,12 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
       <p>Five projects in growth operations, country leadership, market expansion, payments and web delivery.</p>
     </div>
     <div class="work">
-      <article class="case" id="case-pospartner">
-        <p class="org"><span class="num">01</span><span>PosPartner</span><span>2025–2026</span></p>
-        <h3>Building a stronger lead engine</h3>
+      <details class="case" id="case-pospartner" open>
+        <summary>
+          <span class="org"><span class="num">01</span><span>PosPartner</span><span>2025–2026</span></span>
+          <h3>Building a stronger lead engine</h3>
+          <span class="peek"><b><i class="from">25</i> <i class="to">→</i> 100</b><span>inbound leads per month within three months</span></span>
+        </summary>
         <div class="body"><div>
           <p>Inbound leads were 25 per month, and 40% of website-form leads were unqualified.</p>
           <ul class="did">
@@ -142,11 +143,14 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
             <li>Built two executive dashboards to track leads and their performance. Planned and prepared the marketing side of the online sales channel for launch, including automated contract generation and customer onboarding.</li>
           </ul>
         </div>
-        <aside class="outcome two"><div><b>25 → 100</b><span>inbound leads per month within three months.</span></div><div><b>40% → &lt;10%</b><span>unqualified leads within two months.</span></div></aside></div>
-      </article>
-      <article class="case" id="case-shoptet">
-        <p class="org"><span class="num">02</span><span>Shoptet</span><span>2023–2024</span></p>
-        <h3>Leading a country team and improving efficiency</h3>
+        <aside class="outcome two"><div><b><i class="from">25</i> <i class="to">→</i> 100</b><span>inbound leads per month within three months.</span><span class="bars" aria-hidden="true"><i style="--v:.25"></i><i style="--v:1"></i></span></div><div><b><i class="from">40%</i> <i class="to">→</i> &lt;10%</b><span>unqualified leads within two months.</span><span class="bars" aria-hidden="true"><i style="--v:1"></i><i style="--v:.25"></i></span></div></aside></div>
+      </details>
+      <details class="case" id="case-shoptet">
+        <summary>
+          <span class="org"><span class="num">02</span><span>Shoptet</span><span>2023–2024</span></span>
+          <h3>Leading a country team and improving efficiency</h3>
+          <span class="peek"><b>40% lower</b><span>marketing and operational costs within two months</span></span>
+        </summary>
         <div class="body"><div>
           <p>As Country Manager, I led 13 people across marketing, sales and customer care, reporting to the CEO.</p>
           <ul class="did">
@@ -155,11 +159,14 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
             <li>Mentored six team members and held full signing authority over the annual budget of the whole Hungarian operation.</li>
           </ul>
         </div>
-        <aside class="outcome"><b>40% lower</b><span>marketing and operational costs within two months, while MRR and new <span class="nb">e-shop</span> acquisition held steady.</span></aside></div>
-      </article>
-      <article class="case" id="case-barion">
-        <p class="org"><span class="num">03</span><span>Barion Payment</span><span>2020–2022</span></p>
-        <h3>Growing Share of Voice in the Czech market</h3>
+        <aside class="outcome"><b>40% lower</b><span>marketing and operational costs within two months, while MRR and new <span class="nb">e-shop</span> acquisition held steady.</span><span class="bars" aria-hidden="true"><i style="--v:1"></i><i style="--v:.6"></i></span></aside></div>
+      </details>
+      <details class="case" id="case-barion">
+        <summary>
+          <span class="org"><span class="num">03</span><span>Barion Payment</span><span>2020–2022</span></span>
+          <h3>Growing Share of Voice in the Czech market</h3>
+          <span class="peek"><b><i class="from">0.1%</i> <i class="to">→</i> 70%</b><span>Share of Voice in the Czech market within 12 months</span></span>
+        </summary>
         <div class="body"><div>
           <p>I built the marketing and communications strategy for expansion into the Czech and Slovak markets.</p>
           <ul class="did">
@@ -168,11 +175,14 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
             <li>Led the barion.com redesign, from content structure to UI/UX, and wrote all website content in Hungarian and English.</li>
           </ul>
         </div>
-        <aside class="outcome"><b>0.1% → 70%</b><span>Share of Voice in the Czech market within 12 months.</span></aside></div>
-      </article>
-      <article class="case" id="case-otpmobil">
-        <p class="org"><span class="num">04</span><span>OTP Mobil — Simple app &amp; SimplePay</span><span>2015–2019</span></p>
-        <h3>Launching Hungary’s first <span class="nb">bank-free</span> NFC contactless payment</h3>
+        <aside class="outcome"><b><i class="from">0.1%</i> <i class="to">→</i> 70%</b><span>Share of Voice in the Czech market within 12 months.</span><span class="bars" aria-hidden="true"><i style="--v:.0015"></i><i style="--v:1"></i></span></aside></div>
+      </details>
+      <details class="case" id="case-otpmobil">
+        <summary>
+          <span class="org"><span class="num">04</span><span>OTP Mobil — Simple app &amp; SimplePay</span><span>2015–2019</span></span>
+          <h3>Launching Hungary’s first <span class="nb">bank-free</span> NFC contactless payment</h3>
+          <span class="peek"><b>9,100 cards</b><span>digitised within the first 12 days</span></span>
+        </summary>
         <div class="body"><div>
           <p>I managed marketing and PR for the Simple app and the go-to-market of SimplePay.</p>
           <ul class="did">
@@ -181,11 +191,14 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
             <li>Managed PR, event and advertising agencies and a press cabinet of 24 leading journalists.</li>
           </ul>
         </div>
-        <aside class="outcome lead"><b>9,100 cards</b><span><strong>digitised</strong> and <strong>HUF 1M spent</strong> within the first 12 days.</span><span class="note">The launch generated <strong>50+ Tier 1 earned media articles and interviews</strong> within two months.</span></aside></div>
-      </article>
-      <article class="case" id="case-websites">
-        <p class="org"><span class="num">05</span><span>Multiple roles</span></p>
-        <h3>Launching websites across industries</h3>
+        <aside class="outcome"><b>9,100 cards</b><span><strong>digitised</strong> and <strong>HUF 1M spent</strong> within the first 12 days.</span><span class="note">The launch generated <strong>50+ Tier 1 earned media articles and interviews</strong> within two months.</span></aside></div>
+      </details>
+      <details class="case" id="case-websites">
+        <summary>
+          <span class="org"><span class="num">05</span><span>Multiple roles</span></span>
+          <h3>Launching websites across industries</h3>
+          <span class="peek"><b>10+</b><span>websites launched end to end</span></span>
+        </summary>
         <div class="body"><div>
           <p>Across several roles, I helped take 10+ websites from early planning through launch, working with agencies and developers to bring the structure, content and build together.</p>
           <ul class="did">
@@ -194,8 +207,8 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
             <li>Worked on planning and site structure, copy and content, development coordination, testing and launch.</li>
           </ul>
         </div>
-        <aside class="outcome sites"><p>Projects included <a href="https://barion.com/">barion.com</a>, <a href="https://nng.com/">nng.com</a>, <a href="https://pos-partner.hu/">pos-partner.hu</a>, <a href="https://ofsz.hu/">ofsz.hu</a> and <a href="https://freesoftus.com/">freesoftus.com</a>.</p></aside></div>
-      </article>
+        <aside class="outcome"><b>10+</b><span>websites launched end to end.</span><span class="note sites">Projects included <a href="https://barion.com/">barion.com</a>, <a href="https://nng.com/">nng.com</a>, <a href="https://pos-partner.hu/">pos-partner.hu</a>, <a href="https://ofsz.hu/">ofsz.hu</a> and <a href="https://freesoftus.com/">freesoftus.com</a>.</span></aside></div>
+      </details>
     </div>
   </div>
 </section>
@@ -212,98 +225,106 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card" open>
+          <summary>
             <span class="tl-logo"><img src="assets/logos/pospartner.svg" alt="PosPartner" width="46" height="46"></span>
-            <div><h3>Marketing Operations Manager</h3><p class="tl-org"><b>PosPartner</b> · POS payment solutions for small and medium businesses</p></div>
-          </div>
-          <p class="tl-when">Nov 2025 — Nov 2026</p>
+            <h3>Marketing Operations Manager</h3>
+            <span class="tl-org"><b>PosPartner</b> · POS payment solutions for small and medium businesses</span>
+            <span class="tl-when">Nov 2025 — Nov 2026</span>
+          </summary>
           <p>Ran marketing operations, reporting to the CMO. Connected lead sources to Zoho CRM and rebuilt lead qualification, helping the team grow inbound leads from 25 to 100 per month within three months and reducing unqualified leads from 40% to below 10% within two months. Delivered the new pos-partner.hu brand website from UI/UX planning and development coordination through content. <a class="nb" href="#case-pospartner">See the project</a></p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/cloudpay.svg" alt="CloudPay" width="46" height="46"></span>
-            <div><h3>Product Communications Manager</h3><p class="tl-org"><b>CloudPay</b> · Global payroll and payments platform</p></div>
-          </div>
-          <p class="tl-when">Jul 2024 — Sep 2025</p>
+            <h3>Product Communications Manager</h3>
+            <span class="tl-org"><b>CloudPay</b> · Global payroll and payments platform</span>
+            <span class="tl-when">Jul 2024 — Sep 2025</span>
+          </summary>
           <p>Audited Product workflows and introduced process maps and a stakeholder map. Coordinated two releases per quarter across Product, Marketing, Sales and Customer Success in Europe, Asia and the US. Built release dashboards and translated product capabilities into commercial messaging for SMB and enterprise clients.</p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/shoptet.svg" alt="Shoptet" width="46" height="46"></span>
-            <div><h3>Country Manager</h3><p class="tl-org"><b>Shoptet</b> · SaaS <span class="nb">e-shop</span> platform</p></div>
-          </div>
-          <p class="tl-when">Sep 2023 — Feb 2024</p>
+            <h3>Country Manager</h3>
+            <span class="tl-org"><b>Shoptet</b> · SaaS <span class="nb">e-shop</span> platform</span>
+            <span class="tl-when">Sep 2023 — Feb 2024</span>
+          </summary>
           <p>Managed the marketing, sales and customer care teams (13 people), reporting to the CEO. Held full signing authority over the annual budget of the whole Hungarian operation. Reduced marketing and operational costs by 40% within two months while MRR and new <span class="nb">e-shop</span> acquisition held steady. <a class="nb" href="#case-shoptet">See the project</a></p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/nng.svg" alt="NNG" width="46" height="46"></span>
-            <div><h3>PR and Content Manager</h3><p class="tl-org"><b>NNG</b> · Navigation software for the automotive industry</p></div>
-          </div>
-          <p class="tl-when">May 2022 — Sep 2023</p>
+            <h3>PR and Content Manager</h3>
+            <span class="tl-org"><b>NNG</b> · Navigation software for the automotive industry</span>
+            <span class="tl-when">May 2022 — Sep 2023</span>
+          </summary>
           <p>Rebuilt media and analyst relationships and returned the company to earned media after a period of low visibility. Led the website redesign around a product-first content strategy and reported monthly communication KPIs to the Leadership Team.</p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/barion.svg" alt="Barion Payment" width="46" height="46"></span>
-            <div><h3>Head of Marketing</h3><p class="tl-org"><b>Barion Payment</b> · Online payment solutions</p></div>
-          </div>
-          <p class="tl-when">Sep 2020 — Apr 2022</p>
+            <h3>Head of Marketing</h3>
+            <span class="tl-org"><b>Barion Payment</b> · Online payment solutions</span>
+            <span class="tl-when">Sep 2020 — Apr 2022</span>
+          </summary>
           <p>Built the marketing and communications strategy supporting expansion into the Czech and Slovak markets. Ran PR across three markets, with guerrilla marketing in the Czech Republic and Slovakia, and grew Share of Voice in the Czech market from 0.1% to 70% within 12 months. <a class="nb" href="#case-barion">See the project</a></p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/docler.svg" alt="Docler Holding" width="46" height="46"></span>
-            <div><h3>Senior PR Specialist</h3><p class="tl-org"><b>Docler Holding</b> · IT and support services</p></div>
-          </div>
-          <p class="tl-when">Jul 2019 — Aug 2020</p>
+            <h3>Senior PR Specialist</h3>
+            <span class="tl-org"><b>Docler Holding</b> · IT and support services</span>
+            <span class="tl-when">Jul 2019 — Aug 2020</span>
+          </summary>
           <p>Developed communications and employer branding for technology professionals, increasing LinkedIn engagement by 400% within six months. Delivered Recruitment Days and technology meetups with Android, iOS, Java and AI communities, each drawing 50+ attendees, and managed one marketing coordinator.</p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/otpmobil.svg" alt="OTP Mobil" width="46" height="46"></span>
-            <div><h3>Marketing and PR Manager</h3><p class="tl-org"><b>OTP Mobil</b> · Simple app and SimplePay</p></div>
-          </div>
-          <p class="tl-when">Dec 2015 — Jun 2019</p>
+            <h3>Marketing and PR Manager</h3>
+            <span class="tl-org"><b>OTP Mobil</b> · Simple app and SimplePay</span>
+            <span class="tl-when">Dec 2015 — Jun 2019</span>
+          </summary>
           <p>Managed marketing and PR for the Simple app and the go-to-market of SimplePay. Led the launch of Hungary’s first <span class="nb">bank-free</span> NFC contactless payment feature in the Simple app, using Mastercard’s card digitisation service (MDES), with 9,100 cards digitised and HUF 1M spent within the first 12 days. Led communications for the Apple Pay Hungary launch. <a class="nb" href="#case-otpmobil">See the project</a></p>
-        </div>
+        </details>
       </div>
 
       <div class="tl-item">
         <span class="node" aria-hidden="true"></span>
-        <div class="tl-card">
-          <div class="tl-head">
+        <details class="tl-card">
+          <summary>
             <span class="tl-logo"><img src="assets/logos/freelance.svg" alt="Freelance" width="46" height="46"></span>
-            <div><h3>Freelance PR Manager</h3><p class="tl-org">FMCG, hospitality and entertainment</p></div>
-          </div>
-          <p class="tl-when">Jan 2013 — Dec 2015</p>
+            <h3>Freelance PR Manager</h3>
+            <span class="tl-org">FMCG, hospitality and entertainment</span>
+            <span class="tl-when">Jan 2013 — Dec 2015</span>
+          </summary>
           <p>Managed PR and communications on retainer for four clients. Organised press events, managed media relations and produced press materials. Won the Gold Prize at the 2014 Prizma PR Awards for the Színes Város / Strongbow Budapest Festival project.</p>
-        </div>
+        </details>
       </div>
 
     </div>
@@ -638,6 +659,119 @@ try{var t=localStorage.getItem('vg-theme');if(t==='light'||t==='dark')document.d
     window.addEventListener('resize', cue);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(cue);
   });
+})();
+
+// Dropdowns in Work and Experience: "Open all", links that lead into a closed
+// project, and printing with everything open. They open and close without JS too.
+(function(){
+  var all = [].slice.call(document.querySelectorAll('details'));
+  [].slice.call(document.querySelectorAll('.work, .tl')).forEach(function(box){
+    var items = [].slice.call(box.querySelectorAll('details'));
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'openall';
+    function closed(){ return items.some(function(d){ return !d.open; }); }
+    function label(){ b.textContent = closed() ? 'Open all' : 'Close all'; }
+    b.addEventListener('click', function(){
+      var to = closed();
+      items.forEach(function(d){ d.open = to; });
+    });
+    items.forEach(function(d){ d.addEventListener('toggle', label); });
+    label();
+    box.parentNode.insertBefore(b, box);
+  });
+  function show(hash){
+    var d = /^#case-[\w-]+$/.test(hash) && document.querySelector(hash);
+    if (d) d.open = true;
+    return d;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#case-"]');
+    if (a) show(a.getAttribute('href'));
+  });
+  var first = show(location.hash);
+  if (first) first.scrollIntoView();
+  window.addEventListener('hashchange', function(){ show(location.hash); });
+  var were;
+  window.addEventListener('beforeprint', function(){
+    were = all.map(function(d){ return d.open; });
+    all.forEach(function(d){ d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    if (were) all.forEach(function(d, i){ d.open = were[i]; });
+  });
+})();
+
+// Hero lines, phones and small tablets only: a grey tangle runs in from the left, passes behind the portrait and
+// leaves it as straight, cyan lines. Decoration only: hidden from screen readers,
+// paused when off screen, a still picture for visitors who ask for less motion.
+(function(){
+  var cv = document.querySelector('.strands'), fig = document.querySelector('.portrait'), pic = fig && fig.querySelector('img');
+  var cx = cv && cv.getContext && cv.getContext('2d');
+  if (!cx || !fig) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var N = 9, W, H, box, grey, cyan, on = true, running = false, last = 0;
+  function smooth(a, b, x){ x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function measure(){
+    var c = cv.getBoundingClientRect(), p = fig.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    W = c.width; H = c.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    if (!W) return;
+    var mid = p.left - c.left + p.width / 2, i = pic.getBoundingClientRect();
+    box = {
+      left: 0, fade: 40, from: mid - 115, to: mid + 51, y: p.top - c.top + p.height * .46, gap: 12, amp: 30,
+      px: i.left - c.left, py: i.top - c.top, pw: i.width, ph: i.height
+    };
+    var s = getComputedStyle(document.documentElement);
+    grey = s.getPropertyValue('--strand').trim(); cyan = s.getPropertyValue('--accent').trim();
+  }
+  function y(i, x, T){
+    var u = (x - box.left) / 640, m = 1 - smooth(box.from, box.to, x), q = i * 1.7;
+    return box.y + (i - (N - 1) / 2) * box.gap * (1 - m * .45) +
+      m * box.amp * (Math.sin(u * 7 + q * 2.1 + T * .32) + .75 * Math.sin(u * 12 - q * 1.3 - T * .23) + .4 * Math.sin(u * 20 + q * 3 + T * .4));
+  }
+  function draw(now){
+    if (!W) return;
+    var T = calm.matches ? 4 : now / 1000, i, x, g = cx.createLinearGradient(0, 0, W, 0);
+    var a = Math.max(0, Math.min(1, box.from / W)), b = Math.max(a, Math.min(1, box.to / W));
+    g.addColorStop(a, grey); g.addColorStop(b, cyan);
+    cx.clearRect(0, 0, W, H);
+    cx.lineJoin = 'round';
+    for (i = 0; i < N; i++) {
+      cx.beginPath();
+      for (x = box.left; x <= W + 6; x += 6) cx.lineTo(x, y(i, x, T));
+      cx.strokeStyle = g; cx.lineWidth = 1.5; cx.globalAlpha = .75; cx.stroke();
+      x = box.left + ((T * .05 + i * .137) % 1) * (W - box.left);
+      cx.globalAlpha = 1; cx.beginPath(); cx.arc(x, y(i, x, T), 3, 0, 7);
+      cx.fillStyle = x > (box.from + box.to) / 2 ? cyan : grey; cx.fill();
+    }
+    // the tangle fades in at the edge of the screen
+    cx.globalCompositeOperation = 'destination-out';
+    var f = cx.createLinearGradient(box.left, 0, box.left + box.fade, 0);
+    f.addColorStop(0, '#000'); f.addColorStop(1, 'transparent');
+    cx.fillStyle = f; cx.fillRect(0, 0, box.left + box.fade, H);
+    // cut the portrait out of the lines: its lower edge is faded, so they would shine through it
+    if (pic.complete && pic.naturalWidth) cx.drawImage(pic, box.px, box.py, box.pw, box.ph);
+    cx.globalCompositeOperation = 'source-over';
+  }
+  function loop(now){
+    if (!on || calm.matches) { running = false; return; }
+    if (now - last > 30) { last = now; draw(now); }   // about 30 pictures a second is enough
+    requestAnimationFrame(loop);
+  }
+  function go(){
+    if (calm.matches) draw(0);
+    else if (on && !running) { running = true; requestAnimationFrame(loop); }
+  }
+  function again(){ measure(); draw(performance.now()); go(); }
+  again();
+  window.addEventListener('resize', again);
+  window.addEventListener('load', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+  if (calm.addEventListener) calm.addEventListener('change', again);
+  if (window.MutationObserver) new MutationObserver(again).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.IntersectionObserver) new IntersectionObserver(function(e){ on = e[0].isIntersecting; go(); }).observe(cv);
 })();
 
 // Nav gains its glass background once the page scrolls under it.
